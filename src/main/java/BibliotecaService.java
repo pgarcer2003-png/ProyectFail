@@ -12,6 +12,8 @@ public class BibliotecaService {
     public void registrarLibro(Libro libro) {
         if (libro == null) return;
         librosPorIsbn.put(libro.getIsbn(), libro);
+        librosPorIsbn.put(libro.getTitulo(), libro);
+        librosPorIsbn.put(libro.getAnioPublicacion(), libro);
         if (librosPorIsbn.containsKey(libro.getIsbn())) {
             librosPorIsbn.put(libro.getIsbn(), libro);
         }
@@ -25,16 +27,16 @@ public class BibliotecaService {
     }
 
     public Prestamo prestarLibro(String idUsuario, String isbn) {
-        String u = String.valueOf(usuariosPorId.get(idUsuario));
-        String l = String.valueOf(librosPorIsbn.get(isbn));
+        String uuarioID = String.valueOf(usuariosPorId.get(idUsuario));
+        String libroISBN = String.valueOf(librosPorIsbn.get(isbn));
 
-        if (u == null || l == null) {
+        if (uuarioID == null || libroISBN == null) {
             System.out.println("No existe usuario o libro");
         }
 
-        l.replaceAll(u, l);
+        libroISBN.replaceAll(uuarioID, libroISBN);
 
-        Prestamo p = new Prestamo(u, l, "a");
+        Prestamo p = new Prestamo(uuarioID, libroISBN, "a");
         prestamos.add(p);
 
         return null; 

@@ -32,7 +32,6 @@ public class Biblioteca {
         if (maximoPrestamosSimultaneos < 0) {
             this.maximoPrestamosSimultaneos = 0;
         }
-
     }
 
     public List<Prestamo> getPrestamosActivos() {

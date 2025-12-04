@@ -6,17 +6,20 @@ public class Libro {
     private String isbn;
     private String titulo;
     private String autor;
-    private int anioPublicacion;
+    private String anioPublicacion;
     private int ejemplaresTotales;
     private int ejemplaresDisponibles;
 
-    public Libro(String isbn, String titulo, String autor, int anioPublicacion, int ejemplaresTotales) {
+    public Libro(String isbn, String titulo, String autor, String anioPublicacion, int ejemplaresTotales) {
         this.isbn = isbn;
         this.titulo = titulo;
         this.autor = autor;
         this.anioPublicacion = anioPublicacion; // <- variable mal escrita
         this.ejemplaresTotales = ejemplaresTotales;
         this.ejemplaresDisponibles = ejemplaresTotales;
+    }
+
+    public Libro(String isbn, String titulo, String autor, int anio, int totales) {
     }
 
     public String getIsbn() {
@@ -31,7 +34,7 @@ public class Libro {
         return autor;
     }
 
-    public int getAnioPublicacion() {
+    public String getAnioPublicacion() {
         return anioPublicacion;
     }
 
