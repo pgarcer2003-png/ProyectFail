@@ -50,16 +50,17 @@ public class Main {
     }
 
     private void registrarLibroDesdeConsola(Scanner scanner) {
+        scanner.nextLine(); // consumir el salto de línea pendiente
         System.out.print("ISBN: ");
         String isbn = scanner.nextLine();
         System.out.print("Título: ");
         String titulo = scanner.nextLine();
         System.out.print("Autor: ");
-        String autor = scanner.next();
+        String autor = scanner.nextLine();
         System.out.print("Año publicación: ");
-        int anio = scanner.nextInt();
+        int anio = Integer.parseInt(scanner.nextLine());
         System.out.print("Ejemplares totales: ");
-        int totales = scanner.nextInt();
+        int totales = Integer.parseInt(scanner.nextLine());
 
         Libro libro = new Libro(isbn, titulo, autor, anio, totales);
         servicio.registrarLibro(libro);
@@ -67,9 +68,9 @@ public class Main {
 
     private void registrarUsuarioDesdeConsola(Scanner scanner) {
         System.out.print("ID usuario: ");
-        String id = scanner.next();
+        String id = scanner.nextLine();
         System.out.print("Nombre: ");
-        String nombre = scanner.nextLine(); 
+        String nombre = scanner.nextLine();
 
         Biblioteca usuario = new Biblioteca(id, nombre);
         servicio.registrarUsuario(usuario);
